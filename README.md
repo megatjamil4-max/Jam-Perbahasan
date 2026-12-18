@@ -198,13 +198,25 @@ body.projector-mode #exitProjectorBtn {
     </header>
 
     <!-- Butang Keluar Mod Projektor (Terapung di penjuru atas kanan) -->
-    <button 
-        id="exitProjectorBtn"
-        onclick="toggleProjector()" 
-        class="hidden fixed top-4 right-4 z-50 bg-perak-gold hover:bg-perak-goldDark text-perak-dark font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-2xl border-2 border-white transition transform hover:scale-105 cursor-pointer"
-    >
+    
+<!-- KAWALAN MOD PROJEKTOR -->
+
+<div id="projectorControls"
+     class="hidden fixed top-4 right-4 z-50 flex flex-col gap-3">
+
+    <button
+        onclick="nextSpeaker()"
+        class="bg-emerald-500 hover:bg-emerald-400 text-white font-black text-sm md:text-lg px-5 py-4 rounded-xl shadow-2xl border-2 border-white">
+        PEMBAHAS SETERUSNYA →
+    </button>
+
+    <button
+        onclick="toggleProjector()"
+        class="bg-rose-600 hover:bg-rose-500 text-white font-black text-sm px-5 py-3 rounded-xl shadow-2xl border border-white">
         ✕ KELUAR MOD PROJEKTOR
     </button>
+
+</div>
 
     <!-- =================================================================== -->
     <!-- KANDUNGAN UTAMA                                                     -->
@@ -1135,28 +1147,34 @@ body.projector-mode #exitProjectorBtn {
             }, "Padam Semua Data");
         }
 
-        async function toggleProjector() {
-            const entering = !document.body.classList.contains("projector-mode");
-            const exitBtn = document.getElementById("exitProjectorBtn");
+        
+async function toggleProjector() {
+    const entering = !document.body.classList.contains("projector-mode");
+    const controls = document.getElementById("projectorControls");
 
-            if (entering) {
-                document.body.classList.add("projector-mode");
-                exitBtn.classList.remove("hidden");
-                try {
-                    if (!document.fullscreenElement) {
-                        await document.documentElement.requestFullscreen();
-                    }
-                } catch (e) {}
-            } else {
-                document.body.classList.remove("projector-mode");
-                exitBtn.classList.add("hidden");
-                if (document.fullscreenElement) {
-                    try {
-                        await document.exitFullscreen();
-                    } catch (e) {}
-                }
+    if (entering) {
+        document.body.classList.add("projector-mode");
+        controls.classList.remove("hidden");
+
+        try {
+            if (!document.fullscreenElement) {
+                await document.documentElement.requestFullscreen();
             }
+        } catch (e) {
+            console.log("Fullscreen tidak disokong");
         }
+
+    } else {
+        document.body.classList.remove("projector-mode");
+        controls.classList.add("hidden");
+
+        if (document.fullscreenElement) {
+            try {
+                await document.exitFullscreen();
+            } catch (e) {}
+        }
+    }
+}
 
         // Segerakkan mod projektor jika pengguna menekan kekunci ESC
         document.addEventListener("fullscreenchange", () => {
