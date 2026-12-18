@@ -105,8 +105,8 @@ body {
 }
 
 .projector-logo {
-    width: clamp(65px, 7vw, 100px);
-    height: clamp(65px, 7vw, 100px);
+    width: clamp(100px, 12vw, 155px);
+    height: clamp(100px, 12vw, 155px);
     object-fit: contain;
     background: white;
     padding: 5px;
