@@ -69,64 +69,98 @@
             color: #ffd45d !important;
         }
 
-        /* Mod Projektor (Skrin Penuh Dewan) */
-        body.projector-mode {
-            background-color: #0b3319;
-        }
+/* MOD PROJEKTOR - PAPARAN SKRIN BESAR */
 
-        body.projector-mode .management-section,
-        body.projector-mode footer {
-            display: none !important;
-        }
+body.projector-mode {
+    background: #073b20;
+    overflow: hidden;
+}
 
-        body.projector-mode header {
-            padding-top: 0.75rem;
-            padding-bottom: 0.75rem;
-        }
+body.projector-mode .management-section,
+body.projector-mode footer {
+    display: none !important;
+}
 
-        body.projector-mode header .logo-img {
-            width: 60px;
-            height: 60px;
-            margin-bottom: 0.25rem;
-        }
+body.projector-mode header {
+    padding: 0;
+}
 
-        body.projector-mode header h1 {
-            font-size: 1.25rem;
-        }
+body.projector-mode header .max-w-5xl {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
 
-        body.projector-mode header h2 {
-            font-size: 0.95rem;
-        }
+body.projector-mode header .logo-img {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 5px;
+}
 
-        body.projector-mode header p {
-            display: none;
-        }
+body.projector-mode header h1 {
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+}
 
-        body.projector-mode main {
-            max-width: 96%;
-            margin-top: 1rem;
-            margin-bottom: 1rem;
-        }
+body.projector-mode header h2 {
+    font-size: clamp(0.9rem, 1.6vw, 1.3rem);
+}
 
-        body.projector-mode .timer-card {
-            min-height: 78vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 2rem;
-        }
+body.projector-mode header p {
+    display: none;
+}
 
-        body.projector-mode #timerDisplay {
-            font-size: clamp(7rem, 22vw, 18rem);
-        }
+body.projector-mode main {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 15px 3%;
+}
 
-        body.projector-mode #currentName {
-            font-size: clamp(2.2rem, 5.5vw, 4.75rem);
-        }
+body.projector-mode .timer-card {
+    width: 100%;
+    min-height: calc(100vh - 115px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(15px, 3vw, 40px);
+    border-radius: 22px;
+}
 
-        body.projector-mode #currentPosition {
-            font-size: clamp(1.1rem, 2.5vw, 2rem);
-        }
+body.projector-mode #currentName {
+    font-size: clamp(2rem, 4vw, 4rem);
+    margin-bottom: 8px;
+}
+
+body.projector-mode #currentPosition {
+    font-size: clamp(1rem, 2vw, 1.8rem);
+}
+
+body.projector-mode #timerDisplay {
+    width: 100%;
+    white-space: nowrap;
+    overflow: visible;
+    font-size: clamp(4rem, 15vw, 12rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin: 25px auto;
+    text-align: center;
+}
+
+body.projector-mode #progressBar {
+    max-width: 85%;
+}
+
+body.projector-mode .timer-card button {
+    font-size: clamp(0.85rem, 1.3vw, 1.2rem);
+}
+
+body.projector-mode #exitProjectorBtn {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 100;
+}
+
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
