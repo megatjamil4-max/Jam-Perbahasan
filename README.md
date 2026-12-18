@@ -139,7 +139,7 @@
             <!-- Logo dengan fallback ikon SVG sekiranya fail imej tiada -->
             <div class="flex justify-center mb-3">
                 <img 
-                    src="logo-4b-perak.png.JPG." 
+                    src="logo-4b-perak.png.JPG" 
                     alt="Logo Gerakan Belia 4B Malaysia Negeri Perak" 
                     class="logo-img w-28 h-28 sm:w-32 sm:h-32 object-contain bg-white rounded-full p-1.5 shadow-xl border-2 border-perak-gold transition-all"
                     onerror="this.style.display='none'; document.getElementById('fallbackLogo').classList.remove('hidden');"
