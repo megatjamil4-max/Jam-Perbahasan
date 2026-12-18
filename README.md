@@ -74,7 +74,7 @@ body {
 }
 
 @keyframes pulseAlarm {
-    0%,100% {
+    0%, 100% {
         opacity: 1;
         transform: scale(1);
     }
@@ -103,12 +103,12 @@ body {
     display: none;
     justify-content: center;
     align-items: center;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .projector-logo {
-    width: clamp(75px, 9vw, 115px);
-    height: clamp(75px, 9vw, 115px);
+    width: clamp(65px, 7vw, 100px);
+    height: clamp(65px, 7vw, 100px);
     object-fit: contain;
     background: white;
     padding: 5px;
@@ -117,11 +117,21 @@ body {
     box-shadow: 0 5px 20px rgba(0,0,0,.3);
 }
 
-/* MOD PROJEKTOR */
+/* =====================================
+   MOD PROJEKTOR - DESKTOP FULLSCREEN
+===================================== */
+
+html.projector-active,
+body.projector-mode {
+    width: 100%;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
 
 body.projector-mode {
-    background: #073b20;
-    overflow: hidden;
+    background: #073b20 !important;
     min-height: 100vh;
 }
 
@@ -131,180 +141,270 @@ body.projector-mode .management-section {
     display: none !important;
 }
 
-
-/* FULLSCREEN DESKTOP DAN MONITOR */
-
-html:has(body.projector-mode),
-body.projector-mode {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-}
+/* MAIN SCREEN */
 
 body.projector-mode main {
-    position: fixed;
-    inset: 0;
+    position: fixed !important;
+    inset: 0 !important;
 
-    width: 100vw;
-    height: 100vh;
-    max-width: none;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
 
-    margin: 0;
-    padding: 25px 4%;
+    margin: 0 !important;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 2vh 3vw 100px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
+
+/* KAD JAM */
 
 body.projector-mode .timer-card {
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    min-height: 0;
+    width: 100% !important;
+    max-width: none !important;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    height: 100% !important;
+    min-height: 0 !important;
 
-    border-radius: 0;
-    padding: 3vh 5vw;
+    padding: 2vh 4vw !important;
+
+    border-radius: 22px !important;
+    border-width: 3px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    justify-content: center !important;
+    align-items: center !important;
+
+    gap: 1vh;
+
+    overflow-y: auto;
 }
 
-/* JAM BESAR DESKTOP */
+/* LOGO */
 
-body.projector-mode #timerDisplay {
-    font-size: clamp(100px, 17vw, 260px);
-    margin: 2vh auto;
+body.projector-mode .projector-logo-container {
+    display: flex !important;
+    margin-bottom: 1vh;
+}
+
+body.projector-mode .projector-logo {
+    width: clamp(60px, 6vw, 95px);
+    height: clamp(60px, 6vw, 95px);
+}
+
+/* STATUS */
+
+body.projector-mode .timer-card > div:first-of-type {
+    width: 100%;
+    max-width: 1100px;
+    margin-bottom: 1vh;
 }
 
 /* NAMA PEMBAHAS */
 
 body.projector-mode #currentName {
-    font-size: clamp(40px, 5vw, 85px);
-}
-
-/* JAWATAN */
-
-body.projector-mode #currentPosition {
-    font-size: clamp(22px, 2vw, 36px);
-}
-
-/* BUTANG BAWAH */
-
-body.projector-mode #projectorControls {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    top: auto;
-    right: auto;
-    transform: translateX(-50%);
-    z-index: 9999;
-}
-
-
-body.projector-mode .timer-card {
-    width: 100%;
-    max-width: 1100px;
-    min-height: 80vh;
-    padding: clamp(20px, 3vw, 45px);
-    border-radius: 25px;
-    justify-content: center;
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-}
-
-body.projector-mode .projector-logo-container {
-    display: flex;
-}
-
-body.projector-mode #currentName {
-    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-size: clamp(36px, 4.5vw, 78px) !important;
+    line-height: 1.12;
     margin-bottom: 5px;
 }
 
 body.projector-mode #currentPosition {
-    font-size: clamp(1rem, 2vw, 2rem);
+    font-size: clamp(19px, 2vw, 32px) !important;
 }
+
+/* JAM DIGITAL */
 
 body.projector-mode #timerDisplay {
-    width: 100%;
-    font-size: clamp(5rem, 16vw, 13rem);
-    line-height: 1;
-    letter-spacing: -.05em;
+    width: 100% !important;
+
+    font-size: clamp(90px, 15vw, 225px) !important;
+
+    line-height: 1 !important;
+    letter-spacing: -.055em;
+
     white-space: nowrap;
     text-align: center;
-    margin: 25px auto;
+
+    margin: 2vh auto !important;
 }
 
+/* PROGRESS BAR */
+
 body.projector-mode #progressContainer {
-    max-width: 80%;
+    width: 75% !important;
+    max-width: 1100px !important;
+    height: 12px !important;
+    margin-bottom: 1vh !important;
+}
+
+/* BUTANG JAM */
+
+body.projector-mode .timer-controls {
+    width: 100% !important;
+
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    flex-wrap: wrap !important;
+
+    gap: 12px !important;
+    margin-top: 1vh !important;
 }
 
 body.projector-mode .timer-controls button {
-    font-size: clamp(.8rem, 1.5vw, 1.3rem);
-    min-width: 110px;
-    padding: 14px 22px;
+    flex: 0 1 auto !important;
+
+    min-width: 135px !important;
+
+    padding: 14px 24px !important;
+
+    font-size: clamp(13px, 1.2vw, 18px) !important;
+
+    border-radius: 12px !important;
 }
 
+/* SEMBUNYIKAN PINTASAN */
 
-/* KAWALAN MOD PROJEKTOR - KEDUDUKAN BAWAH */
+body.projector-mode .keyboard-hints {
+    display: none !important;
+}
+
+/* =====================================
+   BUTANG PROJEKTOR DI BAWAH KAD
+===================================== */
 
 #projectorControls {
     display: none;
+
     position: fixed;
 
-    /* Kedudukan bawah tengah */
-    top: auto;
-    bottom: 22px;
     left: 50%;
+    bottom: 15px;
+
+    top: auto;
     right: auto;
+
     transform: translateX(-50%);
 
     z-index: 9999;
 
-    /* Susunan butang */
-    flex-direction: row;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+
     justify-content: center;
     align-items: center;
-    gap: 10px;
 
-    width: max-content;
-    max-width: calc(100vw - 30px);
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    gap: 10px;
 }
 
 #projectorControls button {
-    border: 1.5px solid rgba(255,255,255,.8);
-    box-shadow: 0 3px 10px rgba(0,0,0,.25);
-    cursor: pointer;
+    border: 1px solid rgba(255,255,255,.8);
 
-    /* Saiz lebih kecil */
-    font-size: 11px;
-    padding: 10px 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.25);
+
+    font-size: 12px;
+    font-weight: 900;
+
+    padding: 10px 17px;
+
     border-radius: 10px;
 
     white-space: nowrap;
-    min-width: unset;
+    cursor: pointer;
 }
 
-/* Pastikan kawalan muncul dalam mod projektor */
 body.projector-mode #projectorControls {
     display: flex !important;
 }
 
-/* Paparan telefon dan skrin kecil */
-@media(max-width:640px) {
+/* LOCENG */
+
+body.projector-mode #alarmBox {
+    max-width: 600px;
+    width: 90%;
+}
+
+/* =====================================
+   DESKTOP KECIL / LAPTOP
+===================================== */
+
+@media (min-width: 641px) and (max-width: 1100px) {
+
+    body.projector-mode main {
+        padding: 2vh 2vw 90px !important;
+    }
+
+    body.projector-mode #timerDisplay {
+        font-size: clamp(85px, 14vw, 155px) !important;
+    }
+
+    body.projector-mode .timer-controls button {
+        min-width: 115px !important;
+        padding: 12px 17px !important;
+    }
+}
+
+/* =====================================
+   TELEFON DAN TABLET
+===================================== */
+
+@media (max-width: 640px) {
+
+    body.projector-mode main {
+        padding: 8px 8px 78px !important;
+    }
+
+    body.projector-mode .timer-card {
+        padding: 12px !important;
+        border-radius: 14px !important;
+        gap: 5px;
+    }
+
+    body.projector-mode .projector-logo {
+        width: 55px;
+        height: 55px;
+    }
+
+    body.projector-mode #currentName {
+        font-size: clamp(26px, 7vw, 40px) !important;
+    }
+
+    body.projector-mode #currentPosition {
+        font-size: 15px !important;
+    }
+
+    body.projector-mode #timerDisplay {
+        font-size: clamp(65px, 17vw, 105px) !important;
+        margin: 12px auto !important;
+    }
+
+    body.projector-mode #progressContainer {
+        width: 90% !important;
+        height: 7px !important;
+    }
+
+    body.projector-mode .timer-controls {
+        gap: 6px !important;
+    }
+
+    body.projector-mode .timer-controls button {
+        min-width: 0 !important;
+        flex: 1 1 40% !important;
+        padding: 10px 6px !important;
+        font-size: 11px !important;
+    }
 
     #projectorControls {
-        bottom: 12px;
-        left: 50%;
-        right: auto;
-        top: auto;
-        transform: translateX(-50%);
+        bottom: 8px;
         gap: 6px;
     }
 
@@ -314,43 +414,44 @@ body.projector-mode #projectorControls {
     }
 }
 
+/* SKRIN RENDAH */
 
-body.projector-mode #alarmBox {
-    max-width: 600px;
-    width: 90%;
-}
+@media (max-height: 600px) {
 
-/* TELEFON */
-
-@media(max-width:640px) {
     body.projector-mode main {
-        padding: 10px;
+        padding-top: 5px !important;
+        padding-bottom: 75px !important;
     }
 
     body.projector-mode .timer-card {
-        min-height: 75vh;
-        padding: 15px;
+        padding: 5px 20px !important;
+        gap: 0;
     }
 
-    body.projector-mode #timerDisplay {
-        font-size: clamp(4rem, 18vw, 7rem);
-    }
-
-}
-
-@media(max-height:600px) {
-    body.projector-mode .timer-card {
-        min-height: 90vh;
-        padding: 10px;
+    body.projector-mode .projector-logo-container {
+        margin-bottom: 2px;
     }
 
     body.projector-mode .projector-logo {
-        width: 55px;
-        height: 55px;
+        width: 45px;
+        height: 45px;
     }
 
     body.projector-mode #timerDisplay {
-        margin: 10px auto;
+        font-size: clamp(70px, 13vw, 140px) !important;
+        margin: 8px auto !important;
+    }
+
+    body.projector-mode #currentName {
+        font-size: clamp(25px, 3vw, 45px) !important;
+    }
+
+    body.projector-mode .timer-controls button {
+        padding: 8px 15px !important;
+    }
+
+    #projectorControls {
+        bottom: 5px;
     }
 }
 </style>
@@ -399,13 +500,13 @@ body.projector-mode #alarmBox {
 </header>
 
 
-<!-- KAWALAN PROJEKTOR -->
+<!-- KAWALAN MOD PROJEKTOR -->
 
 <div id="projectorControls">
 
     <button
         onclick="nextSpeaker()"
-        class="bg-emerald-500 hover:bg-emerald-400 text-white font-black rounded-xl px-5 py-3 text-sm md:text-lg">
+        class="bg-emerald-500 hover:bg-emerald-400 text-white">
 
         PEMBAHAS SETERUSNYA →
 
@@ -413,7 +514,7 @@ body.projector-mode #alarmBox {
 
     <button
         onclick="exitProjector()"
-        class="bg-rose-600 hover:bg-rose-500 text-white font-black rounded-xl px-4 py-3 text-sm">
+        class="bg-rose-600 hover:bg-rose-500 text-white">
 
         ✕ KELUAR MOD PROJEKTOR
 
@@ -426,11 +527,9 @@ body.projector-mode #alarmBox {
 
 <main class="flex-grow w-full max-w-6xl mx-auto px-4 sm:px-6 my-6 sm:my-8">
 
-
 <!-- PAPARAN JAM -->
 
 <section class="timer-card bg-gradient-to-br from-perak-dark via-[#195e32] to-[#217840] text-white border-[3px] border-perak-gold rounded-2xl p-6 sm:p-10 text-center shadow-2xl relative overflow-hidden">
-
 
     <!-- LOGO PROJEKTOR -->
 
@@ -444,7 +543,6 @@ body.projector-mode #alarmBox {
         >
 
     </div>
-
 
     <!-- STATUS -->
 
@@ -464,7 +562,6 @@ body.projector-mode #alarmBox {
         </span>
 
     </div>
-
 
     <!-- NAMA PEMBAHAS -->
 
@@ -486,7 +583,6 @@ body.projector-mode #alarmBox {
 
     </div>
 
-
     <!-- JAM DIGITAL -->
 
     <div id="timerDisplay"
@@ -495,7 +591,6 @@ body.projector-mode #alarmBox {
         05:00
 
     </div>
-
 
     <!-- PROGRESS BAR -->
 
@@ -508,7 +603,6 @@ body.projector-mode #alarmBox {
         </div>
 
     </div>
-
 
     <!-- AMARAN MASA TAMAT -->
 
@@ -532,7 +626,6 @@ body.projector-mode #alarmBox {
         </button>
 
     </div>
-
 
     <!-- KAWALAN JAM -->
 
@@ -564,8 +657,9 @@ body.projector-mode #alarmBox {
 
     </div>
 
+    <!-- PINTASAN -->
 
-    <div class="hidden md:block text-[11px] text-emerald-200/70 mt-5">
+    <div class="keyboard-hints hidden md:block text-[11px] text-emerald-200/70 mt-5">
 
         Pintasan: SPACE = MULA/JEDA |
         R = RESET |
@@ -582,27 +676,36 @@ body.projector-mode #alarmBox {
 <section class="management-section grid grid-cols-3 gap-3 sm:gap-5 my-6">
 
     <div class="bg-white border rounded-xl p-4 text-center shadow-sm">
+
         <strong id="totalSpeakers"
             class="block text-2xl sm:text-4xl font-black text-perak-green">0</strong>
+
         <span class="text-xs font-bold text-slate-500 uppercase">
             Jumlah Pembahas
         </span>
+
     </div>
 
     <div class="bg-white border rounded-xl p-4 text-center shadow-sm">
+
         <strong id="completedSpeakers"
             class="block text-2xl sm:text-4xl font-black text-emerald-600">0</strong>
+
         <span class="text-xs font-bold text-slate-500 uppercase">
             Selesai Berucap
         </span>
+
     </div>
 
     <div class="bg-white border rounded-xl p-4 text-center shadow-sm">
+
         <strong id="waitingSpeakers"
             class="block text-2xl sm:text-4xl font-black text-amber-600">0</strong>
+
         <span class="text-xs font-bold text-slate-500 uppercase">
             Menunggu Giliran
         </span>
+
     </div>
 
 </section>
@@ -625,9 +728,11 @@ body.projector-mode #alarmBox {
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
 
             <div class="md:col-span-5">
+
                 <label class="block text-xs font-bold mb-2 uppercase">
                     Nama Penuh Pembahas *
                 </label>
+
                 <input
                     id="speakerName"
                     type="text"
@@ -635,24 +740,30 @@ body.projector-mode #alarmBox {
                     required
                     placeholder="Contoh: Ahmad bin Abdullah"
                     class="w-full px-3.5 py-3 border rounded-xl text-sm focus:ring-2 focus:ring-green-600 outline-none">
+
             </div>
 
             <div class="md:col-span-5">
+
                 <label class="block text-xs font-bold mb-2 uppercase">
                     Jawatan / Kawasan / Perwakilan
                 </label>
+
                 <input
                     id="speakerPosition"
                     type="text"
                     maxlength="100"
                     placeholder="Contoh: Wakil Kawasan Parit"
                     class="w-full px-3.5 py-3 border rounded-xl text-sm focus:ring-2 focus:ring-green-600 outline-none">
+
             </div>
 
             <div class="md:col-span-2">
+
                 <label class="block text-xs font-bold mb-2 uppercase">
                     Masa (Minit) *
                 </label>
+
                 <input
                     id="speakerTime"
                     type="number"
@@ -661,6 +772,7 @@ body.projector-mode #alarmBox {
                     value="5"
                     required
                     class="w-full px-3.5 py-3 border rounded-xl text-sm font-bold text-center">
+
             </div>
 
         </div>
@@ -671,7 +783,9 @@ body.projector-mode #alarmBox {
                 id="submitBtn"
                 type="submit"
                 class="bg-perak-gold hover:bg-perak-goldDark text-perak-dark font-extrabold text-sm px-6 py-3 rounded-xl">
+
                 + TAMBAH PEMBAHAS
+
             </button>
 
             <button
@@ -679,7 +793,9 @@ body.projector-mode #alarmBox {
                 type="button"
                 onclick="cancelEdit()"
                 class="hidden bg-slate-200 text-slate-700 font-bold text-sm px-5 py-3 rounded-xl">
+
                 BATAL KEMASKINI
+
             </button>
 
         </div>
@@ -696,12 +812,15 @@ body.projector-mode #alarmBox {
     <div class="flex flex-col sm:flex-row justify-between gap-3 mb-5">
 
         <div>
+
             <h3 class="text-lg font-extrabold text-perak-green uppercase">
                 Senarai Giliran Pembahas
             </h3>
+
             <p class="text-sm text-slate-500">
                 Pilih pembahas untuk memulakan sesi perbahasan.
             </p>
+
         </div>
 
         <div class="flex flex-wrap gap-2">
@@ -845,13 +964,13 @@ body.projector-mode #alarmBox {
 </div>
 
 
-<!-- JAVASCRIPT -->
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
 
 <script>
 
-// ============================================
-// STATE SISTEM
-// ============================================
+// STATE
 
 let speakers = [];
 let currentIndex = -1;
@@ -872,9 +991,7 @@ let alarmTimeout = null;
 let alarmNodes = [];
 
 
-// ============================================
 // MODAL
-// ============================================
 
 function showNotice(message, title = "Makluman Sistem") {
 
@@ -912,17 +1029,18 @@ function showConfirm(message, callback, title = "Pengesahan") {
     cancel.onclick = () => modal.classList.add("hidden");
 
     confirm.onclick = () => {
+
         modal.classList.add("hidden");
+
         if (typeof callback === "function") callback();
+
     };
 
     modal.classList.remove("hidden");
 }
 
 
-// ============================================
 // SIMPAN DATA
-// ============================================
 
 function saveData() {
 
@@ -993,12 +1111,11 @@ function loadData() {
     document.getElementById("speakerTime").value = defaultMinutes;
 
     renderList();
+
 }
 
 
-// ============================================
 // FORMAT MASA
-// ============================================
 
 function formatTime(seconds) {
 
@@ -1012,12 +1129,11 @@ function formatTime(seconds) {
         ":" +
         String(secs).padStart(2, "0")
     );
+
 }
 
 
-// ============================================
 // KEMASKINI PAPARAN JAM
-// ============================================
 
 function updateTimerDisplay() {
 
@@ -1101,9 +1217,7 @@ function updateTimerDisplay() {
 }
 
 
-// ============================================
-// PAPAR PEMBAHAS AKTIF
-// ============================================
+// PEMBAHAS AKTIF
 
 function displayCurrentSpeaker() {
 
@@ -1125,6 +1239,7 @@ function displayCurrentSpeaker() {
         updateTimerDisplay();
 
         return;
+
     }
 
     name.textContent = speaker.name;
@@ -1137,9 +1252,7 @@ function displayCurrentSpeaker() {
 }
 
 
-// ============================================
-// SISTEM AUDIO / LOCENG
-// ============================================
+// AUDIO
 
 async function prepareAudio() {
 
@@ -1191,7 +1304,11 @@ function playBell() {
         const start = now + index * 0.32;
 
         gain.gain.setValueAtTime(0, start);
-        gain.gain.linearRampToValueAtTime(0.5, start + 0.03);
+
+        gain.gain.linearRampToValueAtTime(
+            0.5,
+            start + 0.03
+        );
 
         gain.gain.exponentialRampToValueAtTime(
             0.001,
@@ -1255,7 +1372,10 @@ async function startAlarm() {
 
         playBell();
 
-        alarmTimeout = setTimeout(repeatBell, 1800);
+        alarmTimeout = setTimeout(
+            repeatBell,
+            1800
+        );
 
     }
 
@@ -1286,9 +1406,7 @@ function stopAlarm() {
 }
 
 
-// ============================================
-// FUNGSI TIMER
-// ============================================
+// TIMER
 
 async function startTimer() {
 
@@ -1356,6 +1474,8 @@ function tick() {
 
 
 function finishTimer() {
+
+    if (state === "finished") return;
 
     clearInterval(timerInterval);
 
@@ -1439,9 +1559,7 @@ function resetTimer() {
 }
 
 
-// ============================================
 // PENDAFTARAN PEMBAHAS
-// ============================================
 
 document.getElementById("speakerForm")
 .addEventListener("submit", function(event) {
@@ -1600,9 +1718,7 @@ function editSpeaker(index) {
 }
 
 
-// ============================================
 // PADAM PEMBAHAS
-// ============================================
 
 function deleteSpeaker(index) {
 
@@ -1676,9 +1792,7 @@ function deleteSpeaker(index) {
 }
 
 
-// ============================================
 // PILIH PEMBAHAS
-// ============================================
 
 function selectSpeaker(index, silent = false) {
 
@@ -1717,9 +1831,7 @@ function selectSpeaker(index, silent = false) {
 }
 
 
-// ============================================
 // PEMBAHAS SETERUSNYA
-// ============================================
 
 function nextSpeaker() {
 
@@ -1790,9 +1902,7 @@ function nextSpeaker() {
 }
 
 
-// ============================================
 // PAPAR SENARAI PEMBAHAS
-// ============================================
 
 function renderList() {
 
@@ -1930,9 +2040,7 @@ function renderList() {
 }
 
 
-// ============================================
 // TETAPAN MASA
-// ============================================
 
 function saveDefaultTime() {
 
@@ -1978,9 +2086,7 @@ function saveDefaultTime() {
 }
 
 
-// ============================================
 // PADAM SEMUA DATA
-// ============================================
 
 function confirmClearAll() {
 
@@ -2024,9 +2130,9 @@ function confirmClearAll() {
 }
 
 
-// ============================================
-// MOD PROJEKTOR - FUNGSI DIPERBAIKI
-// ============================================
+// ==========================================
+// MOD PROJEKTOR - FUNGSI BAHARU
+// ==========================================
 
 async function toggleProjector() {
 
@@ -2035,17 +2141,17 @@ async function toggleProjector() {
 
     if (entering) {
 
-        // AKTIFKAN MOD PROJEKTOR
+        // Aktifkan paparan projektor
 
         document.body.classList.add("projector-mode");
+        document.documentElement.classList.add("projector-active");
 
         const controls =
             document.getElementById("projectorControls");
 
         controls.style.display = "flex";
 
-        // Logo projektor dipaparkan secara automatik
-        // melalui CSS .projector-logo-container
+        // Aktifkan fullscreen
 
         try {
 
@@ -2058,7 +2164,7 @@ async function toggleProjector() {
         } catch(error) {
 
             console.log(
-                "Skrin penuh tidak disokong. Mod projektor masih aktif."
+                "Fullscreen tidak disokong. Mod projektor masih aktif."
             );
 
         }
@@ -2072,23 +2178,20 @@ async function toggleProjector() {
 }
 
 
-// ============================================
 // KELUAR MOD PROJEKTOR
-// ============================================
 
 async function exitProjector() {
 
-    // MATIKAN MOD PROJEKTOR
-
     document.body.classList.remove("projector-mode");
+
+    document.documentElement.classList.remove("projector-active");
 
     const controls =
         document.getElementById("projectorControls");
 
     controls.style.display = "none";
 
-    // Logo akan disembunyikan secara automatik
-    // apabila kelas projector-mode dibuang
+    // Keluar fullscreen
 
     if (document.fullscreenElement) {
 
@@ -2098,7 +2201,7 @@ async function exitProjector() {
 
         } catch(error) {
 
-            console.log("Tidak dapat keluar daripada skrin penuh.");
+            console.log("Tidak dapat keluar daripada fullscreen.");
 
         }
 
@@ -2107,15 +2210,15 @@ async function exitProjector() {
 }
 
 
-// ============================================
-// PANTAU FULLSCREEN
-// ============================================
+// PANTAU STATUS FULLSCREEN
 
 document.addEventListener("fullscreenchange", () => {
 
     if (!document.fullscreenElement) {
 
         document.body.classList.remove("projector-mode");
+
+        document.documentElement.classList.remove("projector-active");
 
         const controls =
             document.getElementById("projectorControls");
@@ -2127,9 +2230,7 @@ document.addEventListener("fullscreenchange", () => {
 });
 
 
-// ============================================
 // PINTASAN PAPAN KEKUNCI
-// ============================================
 
 document.addEventListener("keydown", event => {
 
@@ -2179,9 +2280,7 @@ document.addEventListener("keydown", event => {
 });
 
 
-// ============================================
 // PERMULAAN SISTEM
-// ============================================
 
 loadData();
 
