@@ -452,6 +452,23 @@ body.projector-mode #alarmBox {
         bottom: 5px;
     }
 }
+/* POPUP TAMAT MASA - NAIK TANPA GANGGU SUSUNAN */
+
+body.projector-mode .timer-card {
+    position: relative !important;
+}
+
+body.projector-mode #alarmBox {
+    position: absolute !important;
+    top: 65% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+    width: min(90%, 600px) !important;
+    z-index: 100 !important;
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+}
+
 </style>
 </head>
 
