@@ -328,20 +328,7 @@ body.projector-mode #alarmBox {
 
     </button>
 
-<!-- LOGO 4B KHAS MOD PROJEKTOR -->
-<div id="projectorLogo"
-     class="hidden fixed top-4 left-4 z-50 items-center">
-
-    <img
-        src="./logo-4b-perak.png.JPG"
-        alt="Logo Gerakan Belia 4B Negeri Perak"
-        class="w-20 h-20 md:w-28 md:h-28 object-contain
-               bg-white rounded-full p-2
-               border-4 border-yellow-400 shadow-2xl"
-    >
-
 </div>
-
 
 <!-- ===================================================== -->
 <!-- KANDUNGAN UTAMA -->
