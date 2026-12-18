@@ -131,16 +131,80 @@ body.projector-mode .management-section {
     display: none !important;
 }
 
-body.projector-mode main {
+
+/* FULLSCREEN DESKTOP DAN MONITOR */
+
+html:has(body.projector-mode),
+body.projector-mode {
     width: 100%;
-    max-width: none;
-    height: 100vh;
+    height: 100%;
     margin: 0;
-    padding: 20px 4%;
+    padding: 0;
+    overflow: hidden;
+}
+
+body.projector-mode main {
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+
+    margin: 0;
+    padding: 25px 4%;
+
     display: flex;
     align-items: center;
     justify-content: center;
 }
+
+body.projector-mode .timer-card {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 0;
+    padding: 3vh 5vw;
+}
+
+/* JAM BESAR DESKTOP */
+
+body.projector-mode #timerDisplay {
+    font-size: clamp(100px, 17vw, 260px);
+    margin: 2vh auto;
+}
+
+/* NAMA PEMBAHAS */
+
+body.projector-mode #currentName {
+    font-size: clamp(40px, 5vw, 85px);
+}
+
+/* JAWATAN */
+
+body.projector-mode #currentPosition {
+    font-size: clamp(22px, 2vw, 36px);
+}
+
+/* BUTANG BAWAH */
+
+body.projector-mode #projectorControls {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    top: auto;
+    right: auto;
+    transform: translateX(-50%);
+    z-index: 9999;
+}
+
 
 body.projector-mode .timer-card {
     width: 100%;
@@ -187,24 +251,69 @@ body.projector-mode .timer-controls button {
     padding: 14px 22px;
 }
 
+
+/* KAWALAN MOD PROJEKTOR - KEDUDUKAN BAWAH */
+
 #projectorControls {
     display: none;
     position: fixed;
-    top: 15px;
-    right: 15px;
+
+    /* Kedudukan bawah tengah */
+    top: auto;
+    bottom: 22px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+
     z-index: 9999;
+
+    /* Susunan butang */
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
     gap: 10px;
+
+    width: max-content;
+    max-width: calc(100vw - 30px);
 }
 
+#projectorControls button {
+    border: 1.5px solid rgba(255,255,255,.8);
+    box-shadow: 0 3px 10px rgba(0,0,0,.25);
+    cursor: pointer;
+
+    /* Saiz lebih kecil */
+    font-size: 11px;
+    padding: 10px 16px;
+    border-radius: 10px;
+
+    white-space: nowrap;
+    min-width: unset;
+}
+
+/* Pastikan kawalan muncul dalam mod projektor */
 body.projector-mode #projectorControls {
     display: flex !important;
 }
 
-#projectorControls button {
-    border: 2px solid rgba(255,255,255,.8);
-    box-shadow: 0 5px 15px rgba(0,0,0,.3);
-    cursor: pointer;
+/* Paparan telefon dan skrin kecil */
+@media(max-width:640px) {
+
+    #projectorControls {
+        bottom: 12px;
+        left: 50%;
+        right: auto;
+        top: auto;
+        transform: translateX(-50%);
+        gap: 6px;
+    }
+
+    #projectorControls button {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
 }
+
 
 body.projector-mode #alarmBox {
     max-width: 600px;
@@ -227,16 +336,6 @@ body.projector-mode #alarmBox {
         font-size: clamp(4rem, 18vw, 7rem);
     }
 
-    #projectorControls {
-        top: 8px;
-        right: 8px;
-        gap: 5px;
-    }
-
-    #projectorControls button {
-        font-size: 9px;
-        padding: 9px 10px;
-    }
 }
 
 @media(max-height:600px) {
