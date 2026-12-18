@@ -104,8 +104,17 @@ body.projector-mode header h2 {
     font-size: clamp(0.9rem, 1.6vw, 1.3rem);
 }
 
-body.projector-mode header p {
-    display: none;
+
+body.projector-mode header .logo-img {
+    width: 90px !important;
+    height: 90px !important;
+    margin-bottom: 12px !important;
+    border-radius: 50%;
+    object-fit: contain;
+    background: white;
+    padding: 5px;
+    border: 3px solid #e6c542;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
 }
 
 body.projector-mode main {
