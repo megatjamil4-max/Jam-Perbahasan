@@ -1,3 +1,5 @@
+
+<!DOCTYPE html>
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
@@ -68,7 +70,7 @@ body {
 
 .timer-expired {
     color: #ff6666 !important;
-    animation: pulseAlarm 0.9s infinite;
+    animation: pulseAlarm .9s infinite;
 }
 
 @keyframes pulseAlarm {
@@ -95,10 +97,13 @@ body {
     box-shadow: 0 5px 20px rgba(0,0,0,.2);
 }
 
-/* LOGO MOD PROJEKTOR */
+/* LOGO PROJEKTOR */
 
 .projector-logo-container {
     display: none;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
 }
 
 .projector-logo {
@@ -120,14 +125,8 @@ body.projector-mode {
     min-height: 100vh;
 }
 
-body.projector-mode header {
-    display: none !important;
-}
-
-body.projector-mode footer {
-    display: none !important;
-}
-
+body.projector-mode header,
+body.projector-mode footer,
 body.projector-mode .management-section {
     display: none !important;
 }
@@ -157,9 +156,6 @@ body.projector-mode .timer-card {
 
 body.projector-mode .projector-logo-container {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 15px;
 }
 
 body.projector-mode #currentName {
@@ -191,10 +187,6 @@ body.projector-mode .timer-controls button {
     padding: 14px 22px;
 }
 
-body.projector-mode #projectorControls {
-    display: flex !important;
-}
-
 #projectorControls {
     display: none;
     position: fixed;
@@ -202,6 +194,10 @@ body.projector-mode #projectorControls {
     right: 15px;
     z-index: 9999;
     gap: 10px;
+}
+
+body.projector-mode #projectorControls {
+    display: flex !important;
 }
 
 #projectorControls button {
@@ -215,7 +211,7 @@ body.projector-mode #alarmBox {
     width: 90%;
 }
 
-/* PAPARAN TELEFON */
+/* TELEFON */
 
 @media(max-width:640px) {
     body.projector-mode main {
@@ -263,9 +259,7 @@ body.projector-mode #alarmBox {
 
 <body class="min-h-screen flex flex-col">
 
-<!-- ===================================================== -->
 <!-- HEADER -->
-<!-- ===================================================== -->
 
 <header class="bg-gradient-to-br from-perak-dark via-[#1e7a3f] to-perak-dark text-white text-center shadow-lg">
 
@@ -306,9 +300,7 @@ body.projector-mode #alarmBox {
 </header>
 
 
-<!-- ===================================================== -->
-<!-- KAWALAN MOD PROJEKTOR -->
-<!-- ===================================================== -->
+<!-- KAWALAN PROJEKTOR -->
 
 <div id="projectorControls">
 
@@ -321,7 +313,7 @@ body.projector-mode #alarmBox {
     </button>
 
     <button
-        onclick="toggleProjector()"
+        onclick="exitProjector()"
         class="bg-rose-600 hover:bg-rose-500 text-white font-black rounded-xl px-4 py-3 text-sm">
 
         ✕ KELUAR MOD PROJEKTOR
@@ -330,27 +322,24 @@ body.projector-mode #alarmBox {
 
 </div>
 
-<!-- ===================================================== -->
+
 <!-- KANDUNGAN UTAMA -->
-<!-- ===================================================== -->
 
 <main class="flex-grow w-full max-w-6xl mx-auto px-4 sm:px-6 my-6 sm:my-8">
 
 
-<!-- ===================================================== -->
 <!-- PAPARAN JAM -->
-<!-- ===================================================== -->
 
 <section class="timer-card bg-gradient-to-br from-perak-dark via-[#195e32] to-[#217840] text-white border-[3px] border-perak-gold rounded-2xl p-6 sm:p-10 text-center shadow-2xl relative overflow-hidden">
 
 
-    <!-- LOGO DALAM MOD PROJEKTOR -->
+    <!-- LOGO PROJEKTOR -->
 
     <div class="projector-logo-container">
 
         <img
             src="./logo-4b-perak.png.JPG"
-            alt="Logo 4B Negeri Perak"
+            alt="Logo Gerakan Belia 4B Negeri Perak"
             class="projector-logo"
             onerror="this.style.display='none';"
         >
@@ -363,9 +352,7 @@ body.projector-mode #alarmBox {
     <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-4 w-full">
 
         <span class="text-perak-gold text-xs sm:text-sm font-extrabold tracking-widest uppercase">
-
             Pembahas Sedang Berucap
-
         </span>
 
         <span id="statusBadge"
@@ -419,7 +406,6 @@ body.projector-mode #alarmBox {
         <div id="progressBar"
             class="bg-emerald-400 h-full transition-all duration-300"
             style="width:100%">
-
         </div>
 
     </div>
@@ -431,15 +417,11 @@ body.projector-mode #alarmBox {
         class="hidden bg-red-700 border-2 border-white rounded-xl p-5 my-4 max-w-lg mx-auto shadow-2xl">
 
         <div class="text-lg sm:text-xl font-black">
-
             ⚠️ MASA PERBAHASAN TELAH TAMAT!
-
         </div>
 
         <p class="text-sm text-red-100 mt-2 mb-4">
-
             Sila tamatkan ucapan pembahas sekarang.
-
         </p>
 
         <button
@@ -453,40 +435,32 @@ body.projector-mode #alarmBox {
     </div>
 
 
-    <!-- BUTANG KAWALAN JAM -->
+    <!-- KAWALAN JAM -->
 
     <div class="timer-controls flex flex-wrap justify-center gap-2.5 sm:gap-3.5 mt-4 w-full">
 
         <button id="btnStart"
             onclick="startTimer()"
             class="flex-1 sm:flex-none min-w-[120px] bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg">
-
             ▶ MULA
-
         </button>
 
         <button id="btnPause"
             onclick="pauseTimer()"
             class="flex-1 sm:flex-none min-w-[120px] bg-perak-gold hover:bg-perak-goldDark text-perak-dark font-extrabold py-3.5 px-6 rounded-xl shadow-lg">
-
             ⏸ JEDA
-
         </button>
 
         <button id="btnResume"
             onclick="resumeTimer()"
             class="flex-1 sm:flex-none min-w-[120px] bg-sky-600 hover:bg-sky-500 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg">
-
             ▶ SAMBUNG
-
         </button>
 
         <button id="btnReset"
             onclick="resetTimer()"
             class="flex-1 sm:flex-none min-w-[120px] bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg">
-
             ↻ RESET
-
         </button>
 
     </div>
@@ -504,79 +478,57 @@ body.projector-mode #alarmBox {
 </section>
 
 
-<!-- ===================================================== -->
 <!-- STATISTIK -->
-<!-- ===================================================== -->
 
 <section class="management-section grid grid-cols-3 gap-3 sm:gap-5 my-6">
 
     <div class="bg-white border rounded-xl p-4 text-center shadow-sm">
-
         <strong id="totalSpeakers"
             class="block text-2xl sm:text-4xl font-black text-perak-green">0</strong>
-
         <span class="text-xs font-bold text-slate-500 uppercase">
             Jumlah Pembahas
         </span>
-
     </div>
 
     <div class="bg-white border rounded-xl p-4 text-center shadow-sm">
-
         <strong id="completedSpeakers"
             class="block text-2xl sm:text-4xl font-black text-emerald-600">0</strong>
-
         <span class="text-xs font-bold text-slate-500 uppercase">
             Selesai Berucap
         </span>
-
     </div>
 
     <div class="bg-white border rounded-xl p-4 text-center shadow-sm">
-
         <strong id="waitingSpeakers"
             class="block text-2xl sm:text-4xl font-black text-amber-600">0</strong>
-
         <span class="text-xs font-bold text-slate-500 uppercase">
             Menunggu Giliran
         </span>
-
     </div>
 
 </section>
 
 
-<!-- ===================================================== -->
-<!-- PENDAFTARAN PEMBAHAS -->
-<!-- ===================================================== -->
+<!-- PENGURUSAN PEMBAHAS -->
 
 <section class="management-section bg-white border border-slate-200 border-t-4 border-t-perak-green rounded-2xl p-5 sm:p-7 mb-6 shadow-sm">
 
     <h3 class="text-lg font-extrabold text-perak-green uppercase mb-1">
-
         Pengurusan Pembahas
-
     </h3>
 
     <p class="text-sm text-slate-500 mb-5">
-
         Daftar nama pembahas dan tetapkan masa perbahasan.
-
     </p>
-
 
     <form id="speakerForm" class="space-y-4">
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
 
             <div class="md:col-span-5">
-
                 <label class="block text-xs font-bold mb-2 uppercase">
-
                     Nama Penuh Pembahas *
-
                 </label>
-
                 <input
                     id="speakerName"
                     type="text"
@@ -584,36 +536,24 @@ body.projector-mode #alarmBox {
                     required
                     placeholder="Contoh: Ahmad bin Abdullah"
                     class="w-full px-3.5 py-3 border rounded-xl text-sm focus:ring-2 focus:ring-green-600 outline-none">
-
             </div>
 
-
             <div class="md:col-span-5">
-
                 <label class="block text-xs font-bold mb-2 uppercase">
-
                     Jawatan / Kawasan / Perwakilan
-
                 </label>
-
                 <input
                     id="speakerPosition"
                     type="text"
                     maxlength="100"
                     placeholder="Contoh: Wakil Kawasan Parit"
                     class="w-full px-3.5 py-3 border rounded-xl text-sm focus:ring-2 focus:ring-green-600 outline-none">
-
             </div>
 
-
             <div class="md:col-span-2">
-
                 <label class="block text-xs font-bold mb-2 uppercase">
-
                     Masa (Minit) *
-
                 </label>
-
                 <input
                     id="speakerTime"
                     type="number"
@@ -622,11 +562,9 @@ body.projector-mode #alarmBox {
                     value="5"
                     required
                     class="w-full px-3.5 py-3 border rounded-xl text-sm font-bold text-center">
-
             </div>
 
         </div>
-
 
         <div class="flex flex-wrap gap-3">
 
@@ -634,9 +572,7 @@ body.projector-mode #alarmBox {
                 id="submitBtn"
                 type="submit"
                 class="bg-perak-gold hover:bg-perak-goldDark text-perak-dark font-extrabold text-sm px-6 py-3 rounded-xl">
-
                 + TAMBAH PEMBAHAS
-
             </button>
 
             <button
@@ -644,9 +580,7 @@ body.projector-mode #alarmBox {
                 type="button"
                 onclick="cancelEdit()"
                 class="hidden bg-slate-200 text-slate-700 font-bold text-sm px-5 py-3 rounded-xl">
-
                 BATAL KEMASKINI
-
             </button>
 
         </div>
@@ -656,69 +590,50 @@ body.projector-mode #alarmBox {
 </section>
 
 
-<!-- ===================================================== -->
 <!-- SENARAI GILIRAN -->
-<!-- ===================================================== -->
 
 <section class="management-section bg-white border border-slate-200 border-t-4 border-t-perak-green rounded-2xl p-5 sm:p-7 mb-6 shadow-sm">
 
     <div class="flex flex-col sm:flex-row justify-between gap-3 mb-5">
 
         <div>
-
             <h3 class="text-lg font-extrabold text-perak-green uppercase">
-
                 Senarai Giliran Pembahas
-
             </h3>
-
             <p class="text-sm text-slate-500">
-
                 Pilih pembahas untuk memulakan sesi perbahasan.
-
             </p>
-
         </div>
-
 
         <div class="flex flex-wrap gap-2">
 
             <button
                 onclick="nextSpeaker()"
                 class="bg-perak-green text-white font-bold text-xs px-4 py-3 rounded-xl">
-
                 PEMBAHAS SETERUSNYA →
-
             </button>
 
             <button
                 onclick="testAlarm()"
                 class="bg-amber-500 text-white font-bold text-xs px-4 py-3 rounded-xl">
-
                 🔔 UJI LOCENG
-
             </button>
 
             <button
                 onclick="toggleProjector()"
                 class="bg-sky-700 text-white font-bold text-xs px-4 py-3 rounded-xl">
-
                 ⛶ MOD PROJEKTOR
-
             </button>
 
         </div>
 
     </div>
 
-
     <div id="speakerList"
         class="divide-y divide-slate-200 border rounded-xl overflow-hidden">
 
         <div class="p-8 text-center text-slate-400 text-sm">
-
             Belum ada pembahas didaftarkan.
-
         </div>
 
     </div>
@@ -726,27 +641,20 @@ body.projector-mode #alarmBox {
 </section>
 
 
-<!-- ===================================================== -->
 <!-- TETAPAN SISTEM -->
-<!-- ===================================================== -->
 
 <section class="management-section bg-white border border-slate-200 border-t-4 border-t-perak-green rounded-2xl p-5 sm:p-7 shadow-sm">
 
     <h3 class="text-lg font-extrabold text-perak-green uppercase mb-4">
-
         Tetapan Sistem
-
     </h3>
-
 
     <div class="flex flex-col sm:flex-row gap-4 max-w-xl">
 
         <div class="flex-grow">
 
             <label class="block text-xs font-bold uppercase mb-2">
-
                 Masa Lalai Pembahas (Minit)
-
             </label>
 
             <input
@@ -759,34 +667,26 @@ body.projector-mode #alarmBox {
 
         </div>
 
-
         <div class="flex flex-wrap gap-2 items-end">
 
             <button
                 onclick="saveDefaultTime()"
                 class="bg-perak-gold text-perak-dark font-extrabold text-xs px-5 py-3 rounded-xl">
-
                 SIMPAN TETAPAN
-
             </button>
 
             <button
                 onclick="confirmClearAll()"
                 class="bg-rose-600 text-white font-extrabold text-xs px-5 py-3 rounded-xl">
-
                 PADAM SEMUA DATA
-
             </button>
 
         </div>
 
     </div>
 
-
     <p class="text-xs text-slate-400 mt-4">
-
         Semua data disimpan secara automatik dalam pelayar web ini.
-
     </p>
 
 </section>
@@ -794,32 +694,24 @@ body.projector-mode #alarmBox {
 </main>
 
 
-<!-- ===================================================== -->
 <!-- FOOTER -->
-<!-- ===================================================== -->
 
 <footer class="text-center py-6 px-4 text-slate-500 text-xs border-t bg-white">
 
     <strong class="text-perak-green">
-
         SISTEM JAM PERBAHASAN DIGITAL
-
     </strong>
 
     <br>
-
     PERSIDANGAN RAKAN DEMOKRASI
 
     <br>
-
     GERAKAN BELIA 4B MALAYSIA NEGERI PERAK
 
 </footer>
 
 
-<!-- ===================================================== -->
 <!-- MODAL -->
-<!-- ===================================================== -->
 
 <div id="customModal"
     class="hidden fixed inset-0 z-[10000] bg-black/60 flex items-center justify-center p-4">
@@ -828,30 +720,23 @@ body.projector-mode #alarmBox {
 
         <h4 id="modalTitle"
             class="text-lg font-black text-slate-800 mb-2">
-
             Makluman Sistem
-
         </h4>
 
         <p id="modalMessage"
             class="text-sm text-slate-600 mb-6 leading-relaxed">
-
         </p>
 
         <div class="flex justify-end gap-3">
 
             <button id="modalCancelBtn"
                 class="hidden bg-slate-200 text-slate-700 font-bold text-sm px-4 py-2.5 rounded-xl">
-
                 Batal
-
             </button>
 
             <button id="modalConfirmBtn"
                 class="bg-perak-green text-white font-bold text-sm px-5 py-2.5 rounded-xl">
-
                 Baik, Faham
-
             </button>
 
         </div>
@@ -861,63 +746,50 @@ body.projector-mode #alarmBox {
 </div>
 
 
-<!-- ===================================================== -->
 <!-- JAVASCRIPT -->
-<!-- ===================================================== -->
 
 <script>
 
-// =====================================================
-// STATE
-// =====================================================
+// ============================================
+// STATE SISTEM
+// ============================================
 
 let speakers = [];
-
 let currentIndex = -1;
 
 let defaultMinutes = 5;
-
 let totalAllocatedSeconds = 300;
-
 let remaining = 300;
 
 let state = "idle";
-
 let deadline = null;
-
 let timerInterval = null;
 
 let editingIndex = -1;
 
 let audioContext = null;
-
 let alarmActive = false;
-
 let alarmTimeout = null;
-
 let alarmNodes = [];
 
 
-// =====================================================
+// ============================================
 // MODAL
-// =====================================================
+// ============================================
 
 function showNotice(message, title = "Makluman Sistem") {
 
     const modal = document.getElementById("customModal");
 
     document.getElementById("modalTitle").textContent = title;
-
     document.getElementById("modalMessage").textContent = message;
 
     const cancel = document.getElementById("modalCancelBtn");
-
     const confirm = document.getElementById("modalConfirmBtn");
 
     cancel.classList.add("hidden");
 
     confirm.textContent = "Baik, Faham";
-
     confirm.onclick = () => modal.classList.add("hidden");
 
     modal.classList.remove("hidden");
@@ -929,11 +801,9 @@ function showConfirm(message, callback, title = "Pengesahan") {
     const modal = document.getElementById("customModal");
 
     document.getElementById("modalTitle").textContent = title;
-
     document.getElementById("modalMessage").textContent = message;
 
     const cancel = document.getElementById("modalCancelBtn");
-
     const confirm = document.getElementById("modalConfirmBtn");
 
     cancel.classList.remove("hidden");
@@ -943,20 +813,17 @@ function showConfirm(message, callback, title = "Pengesahan") {
     cancel.onclick = () => modal.classList.add("hidden");
 
     confirm.onclick = () => {
-
         modal.classList.add("hidden");
-
         if (typeof callback === "function") callback();
-
     };
 
     modal.classList.remove("hidden");
 }
 
 
-// =====================================================
-// LOCAL STORAGE
-// =====================================================
+// ============================================
+// SIMPAN DATA
+// ============================================
 
 function saveData() {
 
@@ -1021,27 +888,24 @@ function loadData() {
             : 5;
 
     totalAllocatedSeconds = defaultMinutes * 60;
-
     remaining = totalAllocatedSeconds;
 
     document.getElementById("defaultTime").value = defaultMinutes;
-
     document.getElementById("speakerTime").value = defaultMinutes;
 
     renderList();
 }
 
 
-// =====================================================
+// ============================================
 // FORMAT MASA
-// =====================================================
+// ============================================
 
 function formatTime(seconds) {
 
     const safe = Math.max(0, Math.ceil(seconds));
 
     const mins = Math.floor(safe / 60);
-
     const secs = safe % 60;
 
     return (
@@ -1052,25 +916,24 @@ function formatTime(seconds) {
 }
 
 
-// =====================================================
-// KEMASKINI PAPARAN
-// =====================================================
+// ============================================
+// KEMASKINI PAPARAN JAM
+// ============================================
 
 function updateTimerDisplay() {
 
     const timer = document.getElementById("timerDisplay");
-
     const badge = document.getElementById("statusBadge");
-
     const dot = document.getElementById("statusDot");
-
     const status = document.getElementById("statusText");
-
     const bar = document.getElementById("progressBar");
 
     timer.textContent = formatTime(remaining);
 
-    timer.classList.remove("timer-warning", "timer-expired");
+    timer.classList.remove(
+        "timer-warning",
+        "timer-expired"
+    );
 
     const percentage = totalAllocatedSeconds > 0
         ? Math.max(0, Math.min(
@@ -1084,13 +947,11 @@ function updateTimerDisplay() {
     if (remaining <= 0) {
 
         timer.classList.add("timer-expired");
-
         bar.className = "bg-rose-500 h-full transition-all";
 
     } else if (remaining <= 30) {
 
         timer.classList.add("timer-warning");
-
         bar.className = "bg-amber-400 h-full transition-all";
 
     } else {
@@ -1141,16 +1002,15 @@ function updateTimerDisplay() {
 }
 
 
-// =====================================================
-// PEMBAHAS AKTIF
-// =====================================================
+// ============================================
+// PAPAR PEMBAHAS AKTIF
+// ============================================
 
 function displayCurrentSpeaker() {
 
     const speaker = speakers[currentIndex];
 
     const name = document.getElementById("currentName");
-
     const position = document.getElementById("currentPosition");
 
     if (!speaker) {
@@ -1161,7 +1021,6 @@ function displayCurrentSpeaker() {
             "Sila pilih pembahas daripada senarai";
 
         totalAllocatedSeconds = defaultMinutes * 60;
-
         remaining = totalAllocatedSeconds;
 
         updateTimerDisplay();
@@ -1179,9 +1038,9 @@ function displayCurrentSpeaker() {
 }
 
 
-// =====================================================
-// AUDIO
-// =====================================================
+// ============================================
+// SISTEM AUDIO / LOCENG
+// ============================================
 
 async function prepareAudio() {
 
@@ -1193,15 +1052,11 @@ async function prepareAudio() {
         if (!AudioClass) return false;
 
         if (!audioContext) {
-
             audioContext = new AudioClass();
-
         }
 
         if (audioContext.state === "suspended") {
-
             await audioContext.resume();
-
         }
 
         return audioContext.state === "running";
@@ -1226,21 +1081,17 @@ function playBell() {
     frequencies.forEach((frequency, index) => {
 
         const oscillator = audioContext.createOscillator();
-
         const gain = audioContext.createGain();
 
         oscillator.type = "triangle";
-
         oscillator.frequency.value = frequency;
 
         oscillator.connect(gain);
-
         gain.connect(audioContext.destination);
 
         const start = now + index * 0.32;
 
         gain.gain.setValueAtTime(0, start);
-
         gain.gain.linearRampToValueAtTime(0.5, start + 0.03);
 
         gain.gain.exponentialRampToValueAtTime(
@@ -1249,7 +1100,6 @@ function playBell() {
         );
 
         oscillator.start(start);
-
         oscillator.stop(start + 0.32);
 
         alarmNodes.push(oscillator);
@@ -1281,9 +1131,7 @@ async function testAlarm() {
     playBell();
 
     alarmTimeout = setTimeout(() => {
-
         stopAlarm();
-
     }, 2200);
 
 }
@@ -1295,7 +1143,8 @@ async function startAlarm() {
 
     alarmActive = true;
 
-    document.getElementById("alarmBox").classList.remove("hidden");
+    document.getElementById("alarmBox")
+        .classList.remove("hidden");
 
     const ready = await prepareAudio();
 
@@ -1332,14 +1181,15 @@ function stopAlarm() {
 
     alarmNodes = [];
 
-    document.getElementById("alarmBox").classList.add("hidden");
+    document.getElementById("alarmBox")
+        .classList.add("hidden");
 
 }
 
 
-// =====================================================
-// TIMER
-// =====================================================
+// ============================================
+// FUNGSI TIMER
+// ============================================
 
 async function startTimer() {
 
@@ -1369,7 +1219,6 @@ async function startTimer() {
     if (remaining <= 0) {
 
         finishTimer();
-
         return;
 
     }
@@ -1401,9 +1250,7 @@ function tick() {
     updateTimerDisplay();
 
     if (remaining <= 0) {
-
         finishTimer();
-
     }
 
 }
@@ -1416,19 +1263,14 @@ function finishTimer() {
     timerInterval = null;
 
     remaining = 0;
-
     state = "finished";
 
     if (speakers[currentIndex]) {
-
         speakers[currentIndex].completed = true;
-
     }
 
     saveData();
-
     renderList();
-
     updateTimerDisplay();
 
     startAlarm();
@@ -1448,7 +1290,6 @@ function pauseTimer() {
     clearInterval(timerInterval);
 
     timerInterval = null;
-
     state = "paused";
 
     updateTimerDisplay();
@@ -1480,33 +1321,28 @@ function resetTimer() {
         speaker.completed = false;
 
         totalAllocatedSeconds = speaker.minutes * 60;
-
         remaining = totalAllocatedSeconds;
 
     } else {
 
         totalAllocatedSeconds = defaultMinutes * 60;
-
         remaining = totalAllocatedSeconds;
 
     }
 
     deadline = null;
-
     state = "idle";
 
     saveData();
-
     renderList();
-
     updateTimerDisplay();
 
 }
 
 
-// =====================================================
+// ============================================
 // PENDAFTARAN PEMBAHAS
-// =====================================================
+// ============================================
 
 document.getElementById("speakerForm")
 .addEventListener("submit", function(event) {
@@ -1525,7 +1361,6 @@ document.getElementById("speakerForm")
     if (!name) {
 
         showNotice("Sila masukkan nama pembahas.");
-
         return;
 
     }
@@ -1537,7 +1372,6 @@ document.getElementById("speakerForm")
     ) {
 
         showNotice("Masa mestilah antara 1 hingga 180 minit.");
-
         return;
 
     }
@@ -1566,10 +1400,12 @@ document.getElementById("speakerForm")
             completed: existing.completed
         };
 
-        if (editingIndex === currentIndex && state !== "finished") {
+        if (
+            editingIndex === currentIndex &&
+            state !== "finished"
+        ) {
 
             totalAllocatedSeconds = minutes * 60;
-
             remaining = totalAllocatedSeconds;
 
             displayCurrentSpeaker();
@@ -1588,17 +1424,13 @@ document.getElementById("speakerForm")
         });
 
         if (speakers.length === 1 && currentIndex === -1) {
-
             selectSpeaker(0, true);
-
         }
 
     }
 
     saveData();
-
     renderList();
-
     resetForm();
 
 });
@@ -1608,7 +1440,8 @@ function resetForm() {
 
     document.getElementById("speakerForm").reset();
 
-    document.getElementById("speakerTime").value = defaultMinutes;
+    document.getElementById("speakerTime").value =
+        defaultMinutes;
 
     document.getElementById("submitBtn").textContent =
         "+ TAMBAH PEMBAHAS";
@@ -1668,9 +1501,9 @@ function editSpeaker(index) {
 }
 
 
-// =====================================================
+// ============================================
 // PADAM PEMBAHAS
-// =====================================================
+// ============================================
 
 function deleteSpeaker(index) {
 
@@ -1706,11 +1539,9 @@ function deleteSpeaker(index) {
                 currentIndex = -1;
 
                 totalAllocatedSeconds = defaultMinutes * 60;
-
                 remaining = totalAllocatedSeconds;
 
                 state = "idle";
-
                 deadline = null;
 
                 displayCurrentSpeaker();
@@ -1720,9 +1551,7 @@ function deleteSpeaker(index) {
                 speakers.splice(index, 1);
 
                 if (index < currentIndex) {
-
                     currentIndex--;
-
                 }
 
             }
@@ -1730,7 +1559,6 @@ function deleteSpeaker(index) {
             if (editingIndex === index) {
 
                 editingIndex = -1;
-
                 resetForm();
 
             } else if (editingIndex > index) {
@@ -1740,7 +1568,6 @@ function deleteSpeaker(index) {
             }
 
             saveData();
-
             renderList();
 
         },
@@ -1750,9 +1577,9 @@ function deleteSpeaker(index) {
 }
 
 
-// =====================================================
+// ============================================
 // PILIH PEMBAHAS
-// =====================================================
+// ============================================
 
 function selectSpeaker(index, silent = false) {
 
@@ -1780,23 +1607,20 @@ function selectSpeaker(index, silent = false) {
     currentIndex = index;
 
     totalAllocatedSeconds = speakers[index].minutes * 60;
-
     remaining = totalAllocatedSeconds;
 
     deadline = null;
-
     state = "idle";
 
     displayCurrentSpeaker();
-
     renderList();
 
 }
 
 
-// =====================================================
+// ============================================
 // PEMBAHAS SETERUSNYA
-// =====================================================
+// ============================================
 
 function nextSpeaker() {
 
@@ -1823,8 +1647,6 @@ function nextSpeaker() {
 
     let nextIndex = -1;
 
-    // Cari pembahas belum selesai selepas pembahas semasa
-
     for (
         let i = currentIndex + 1;
         i < speakers.length;
@@ -1832,27 +1654,19 @@ function nextSpeaker() {
     ) {
 
         if (!speakers[i].completed) {
-
             nextIndex = i;
-
             break;
-
         }
 
     }
-
-    // Jika tiada, cari dari awal senarai
 
     if (nextIndex === -1) {
 
         for (let i = 0; i <= currentIndex; i++) {
 
             if (!speakers[i].completed) {
-
                 nextIndex = i;
-
                 break;
-
             }
 
         }
@@ -1877,9 +1691,9 @@ function nextSpeaker() {
 }
 
 
-// =====================================================
+// ============================================
 // PAPAR SENARAI PEMBAHAS
-// =====================================================
+// ============================================
 
 function renderList() {
 
@@ -1915,7 +1729,8 @@ function renderList() {
 
             const heading = document.createElement("div");
 
-            heading.className = "flex items-center gap-2 flex-wrap";
+            heading.className =
+                "flex items-center gap-2 flex-wrap";
 
             const name = document.createElement("span");
 
@@ -1938,7 +1753,8 @@ function renderList() {
 
             const description = document.createElement("p");
 
-            description.className = "text-xs text-slate-500 mt-1";
+            description.className =
+                "text-xs text-slate-500 mt-1";
 
             description.textContent =
                 (speaker.position || "Wakil Perwakilan") +
@@ -1947,7 +1763,6 @@ function renderList() {
                 " Minit";
 
             info.append(heading, description);
-
 
             const actions = document.createElement("div");
 
@@ -1960,12 +1775,10 @@ function renderList() {
                 const button = document.createElement("button");
 
                 button.type = "button";
-
                 button.textContent = label;
 
                 button.className =
-                    color +
-                    " font-bold text-xs px-3 py-2 rounded-lg";
+                    color + " font-bold text-xs px-3 py-2 rounded-lg";
 
                 button.addEventListener("click", callback);
 
@@ -2018,9 +1831,9 @@ function renderList() {
 }
 
 
-// =====================================================
+// ============================================
 // TETAPAN MASA
-// =====================================================
+// ============================================
 
 function saveDefaultTime() {
 
@@ -2050,7 +1863,6 @@ function saveDefaultTime() {
     if (currentIndex === -1) {
 
         totalAllocatedSeconds = defaultMinutes * 60;
-
         remaining = totalAllocatedSeconds;
 
         updateTimerDisplay();
@@ -2067,16 +1879,15 @@ function saveDefaultTime() {
 }
 
 
-// =====================================================
+// ============================================
 // PADAM SEMUA DATA
-// =====================================================
+// ============================================
 
 function confirmClearAll() {
 
     if (speakers.length === 0) {
 
         showNotice("Tiada data untuk dipadam.");
-
         return;
 
     }
@@ -2094,23 +1905,17 @@ function confirmClearAll() {
             speakers = [];
 
             currentIndex = -1;
-
             editingIndex = -1;
 
             totalAllocatedSeconds = defaultMinutes * 60;
-
             remaining = totalAllocatedSeconds;
 
             state = "idle";
-
             deadline = null;
 
             saveData();
-
             resetForm();
-
             displayCurrentSpeaker();
-
             renderList();
 
         },
@@ -2120,32 +1925,30 @@ function confirmClearAll() {
 }
 
 
-// =====================================================
-// MOD PROJEKTOR
-// =====================================================
+// ============================================
+// MOD PROJEKTOR - FUNGSI DIPERBAIKI
+// ============================================
 
 async function toggleProjector() {
 
     const entering =
         !document.body.classList.contains("projector-mode");
 
-    const controls =
-        document.getElementById("projectorControls");
-
     if (entering) {
 
-        // Aktifkan paparan projektor
+        // AKTIFKAN MOD PROJEKTOR
 
         document.body.classList.add("projector-mode");
 
+        const controls =
+            document.getElementById("projectorControls");
+
         controls.style.display = "flex";
 
-// PAPARKAN LOGO 4B
-const logo = document.getElementById("projectorLogo");
-logo.classList.remove("hidden");
-logo.classList.add("flex");     
+        // Logo projektor dipaparkan secara automatik
+        // melalui CSS .projector-logo-container
 
-try {
+        try {
 
             if (!document.fullscreenElement) {
 
@@ -2162,29 +1965,21 @@ try {
         }
 
     } else {
-    // KELUAR MOD PROJEKTOR
-    document.body.classList.remove("projector-mode");
 
-    const controls = document.getElementById("projectorControls");
-    controls.classList.add("hidden");
-    controls.style.display = "none";
+        await exitProjector();
 
-    // SEMBUNYIKAN LOGO 4B
-    const logo = document.getElementById("projectorLogo");
-    logo.classList.add("hidden");
-    logo.classList.remove("flex");
-
-    if (document.fullscreenElement) {
-        await document.exitFullscreen();
     }
+
 }
 
 
-// =====================================================
+// ============================================
 // KELUAR MOD PROJEKTOR
-// =====================================================
+// ============================================
 
 async function exitProjector() {
+
+    // MATIKAN MOD PROJEKTOR
 
     document.body.classList.remove("projector-mode");
 
@@ -2193,22 +1988,29 @@ async function exitProjector() {
 
     controls.style.display = "none";
 
+    // Logo akan disembunyikan secara automatik
+    // apabila kelas projector-mode dibuang
+
     if (document.fullscreenElement) {
 
         try {
 
             await document.exitFullscreen();
 
-        } catch(error) {}
+        } catch(error) {
+
+            console.log("Tidak dapat keluar daripada skrin penuh.");
+
+        }
 
     }
 
 }
 
 
-// =====================================================
-// SEGERAKAN FULLSCREEN
-// =====================================================
+// ============================================
+// PANTAU FULLSCREEN
+// ============================================
 
 document.addEventListener("fullscreenchange", () => {
 
@@ -2216,17 +2018,19 @@ document.addEventListener("fullscreenchange", () => {
 
         document.body.classList.remove("projector-mode");
 
-        document.getElementById("projectorControls")
-            .style.display = "none";
+        const controls =
+            document.getElementById("projectorControls");
+
+        controls.style.display = "none";
 
     }
 
 });
 
 
-// =====================================================
+// ============================================
 // PINTASAN PAPAN KEKUNCI
-// =====================================================
+// ============================================
 
 document.addEventListener("keydown", event => {
 
@@ -2276,9 +2080,9 @@ document.addEventListener("keydown", event => {
 });
 
 
-// =====================================================
+// ============================================
 // PERMULAAN SISTEM
-// =====================================================
+// ============================================
 
 loadData();
 
